@@ -60,3 +60,50 @@ form button {
     max-width: min(1250px, 100%);
     overflow: hidden;
 }
+
+a.mention,
+.draulisc_post_texter a.mention {
+    /* fallback for browsers without color-mix() */
+    background: rgba(108, 118, 206, 0.25);
+    background: color-mix(in srgb, var(--accent-primary) 25%, transparent);
+    color: var(--accent-alt);
+    padding: 0 0.25em;
+    border-radius: 3px;
+    font-weight: 500;
+    text-decoration: none;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: background-color 0.1s ease, color 0.1s ease;
+}
+ 
+a.mention:hover,
+a.mention:focus-visible,
+.draulisc_post_texter a.mention:hover,
+.draulisc_post_texter a.mention:focus-visible {
+    background: var(--accent-primary);
+    color: #ffffff;
+    text-decoration: none;
+}
+ 
+/* accent-alt is a pale lavender: great on dark, too faint on the light theme */
+[data-theme="light"] a.mention,
+[data-theme="light"] .draulisc_post_texter a.mention {
+    color: color-mix(in srgb, var(--accent-tertiary) 60%, var(--text-primary));
+}
+ 
+[data-theme="light"] a.mention:hover,
+[data-theme="light"] a.mention:focus-visible,
+[data-theme="light"] .draulisc_post_texter a.mention:hover,
+[data-theme="light"] .draulisc_post_texter a.mention:focus-visible {
+    color: #ffffff;
+}
+ 
+/* deleted / unknown users: same shape, muted */
+.mention-unknown {
+    background: var(--background-highlight);
+    color: var(--text-secondary);
+    padding: 0 0.25em;
+    border-radius: 3px;
+    font-weight: 500;
+    opacity: 0.75;
+}
