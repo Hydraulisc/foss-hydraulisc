@@ -6,6 +6,7 @@ const path = require('path');
 const fs = require('fs');
 const { deleteFile, deleteAvatarIfAllowed, deleteBannerIfExists } = require('../middleware/auth');
 const { sanitizeContent } = require('../middleware/sanitize')
+const { toStoredMentions } = require('../middleware/mentions');
 
 const router = express.Router();
 const db = new sqlite3.Database('./database.db');
@@ -94,7 +95,7 @@ router.post('/accept-cookies', (req, res) => {
 });
 
 // Upload.
-router.post("/upload", requireLogin, upload.single("file"), verifyImage, (req, res) => {
+router.post("/upload", requireLogin, upload.single("file"), verifyImage, async (req, res) => {
     if(!req.session.user) return res.status(401).send('Not authenticated');
     if(!req.file) return res.status(400).send('No file!');
     const userId = req.session.user.id;
@@ -102,7 +103,8 @@ router.post("/upload", requireLogin, upload.single("file"), verifyImage, (req, r
     if(!req.body.title) {
         uploadTitle = "";
     } else {
-        uploadTitle = sanitizeContent(req.body.title);
+        // "@Name#0001" -> "[@id]" (after sanitizing, right before storing)
+        uploadTitle = await toStoredMentions(db, sanitizeContent(req.body.title));
     }
     const { filename } = req.file;
   

@@ -4,6 +4,7 @@ const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 const { version } = require('./package.json');
 const { sanitizeContent, linkify, safeRedirect } = require('./middleware/sanitize');
+const { renderMentions, fromStoredMentions } = require('./middleware/mentions');
 const fs = require('fs');
 const globals = JSON.parse(fs.readFileSync('global-variables.json', 'utf8'));
 const cookieParser = require('cookie-parser');
@@ -168,7 +169,7 @@ app.get('/', async (req, res) => {
             JOIN users ON posts.user_id = users.id
             ORDER BY posts.created_at DESC
             LIMIT 15
-        `, (err, rows) => {
+        `, async (err, rows) => {
             if (err) {
                 console.log(err);
                 return res.render('pages/404', {
@@ -181,9 +182,11 @@ app.get('/', async (req, res) => {
             }
 
             // Sanitize each post's content
-            const sanitizedPosts = rows.map((post) => ({
+            // (one DB query resolves every mention in the feed)
+            const renderedTitles = await renderMentions(db, rows.map((post) => linkify(sanitizeContent(post.title))));
+            const sanitizedPosts = rows.map((post, i) => ({
                 ...post,
-                title: linkify(sanitizeContent(post.title)),
+                title: renderedTitles[i],
             }));
 
             res.render('pages/index', {
@@ -379,7 +382,7 @@ app.get('/post/:id?', (req, res) => {
         };
 
         // Fetch the user attached to this post
-        db.get('SELECT id, username, discriminator, pfp FROM users WHERE id = ?', [post.user_id], (err, author) => {
+        db.get('SELECT id, username, discriminator, pfp FROM users WHERE id = ?', [post.user_id], async (err, author) => {
             if (err) {
                 console.error('Database error:', err);
                 return res.render('pages/404', {
@@ -406,6 +409,8 @@ app.get('/post/:id?', (req, res) => {
                 ...author,
                 title: sanitizeContent(author.username)
             };
+
+            sanitizedPost.title = await renderMentions(db, sanitizedPost.title);
 
             res.render('pages/posts', {
                 ownId: req.session.user?.id || null,
@@ -462,7 +467,7 @@ app.get('/post/:id?/edit', (req, res) => {
         };
 
         // Fetch the user attached to this post
-        db.get('SELECT id, username, discriminator, pfp FROM users WHERE id = ?', [post.user_id], (err, author) => {
+        db.get('SELECT id, username, discriminator, pfp FROM users WHERE id = ?', [post.user_id], async (err, author) => {
             if (err) {
                 console.error('Database error:', err);
                 return res.render('pages/404', {
@@ -490,6 +495,8 @@ app.get('/post/:id?/edit', (req, res) => {
                 title: sanitizeContent(author.username)
             };
             if(req.session.user?.id != sanitizedAuthor.id) return res.redirect(`/post/${postId}`);
+            // Show "@Name#0001" in the textarea, not the stored "[@id]"
+            sanitizedPost.title = await fromStoredMentions(db, sanitizedPost.title);
             res.render('pages/edit', {
                 ownId: req.session.user?.id || null,
                 username: req.session.user?.username || null,
