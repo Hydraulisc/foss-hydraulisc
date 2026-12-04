@@ -1,6 +1,6 @@
 {
   "name": "foss-hydraulisc",
-  "version": "1.5.3",
+  "version": "1.5.4",
   "description": "Open Source Hydraulisc remake.",
   "homepage": "https://github.com/Hydraulisc/foss-hydraulisc#readme",
   "bugs": {
@@ -19,7 +19,7 @@
     "start": "node index.js"
   },
   "dependencies": {
-    "bcrypt": "^5.1.1",
+    "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.7",
     "ejs": "^3.1.10",
     "express": "^4.21.2",
@@ -33,10 +33,9 @@
     "uuid": "^11.1.0"
   },
   "overrides": {
-    "qs": "^6.14.1",
-    "tar": "^7.5.3"
+    "qs": "^6.14.1"
   },
   "devDependencies": {
-    "nodemon": "^3.1.11"
+    "nodemon": "^3.1.14"
   }
 }
