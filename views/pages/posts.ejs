@@ -33,6 +33,7 @@
     <%- include('../partials/header', { username: ownId }) %>
     <br>
     <div class="app-container">
+        <%- include('../partials/noscript') %>
         <div class="gridz">
             <div class="post_container">
                     <div style="width: 100%;">
@@ -98,6 +99,7 @@
                             </div>
                     </div>
                 <div class="commentsContainer" style="margin-bottom: 3rem;">
+                    <%- include('../partials/noscript') %>
                     <h3>No Comments Yet! Be the first!</h3>
                     <% if (ownId) { %>
                         <div class="createCommentsContainer"></div>

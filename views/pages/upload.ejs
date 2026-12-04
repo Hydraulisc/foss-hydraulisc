@@ -21,6 +21,7 @@
     <%- include('../partials/header', { username: ownId }) %>
 
     <main class="upload_page">
+        <%- include('../partials/noscript') %>
         <h1 class="upload_heading">New post</h1>
 
         <form class="upload_form" action="/api/upload" method="post" enctype="multipart/form-data">

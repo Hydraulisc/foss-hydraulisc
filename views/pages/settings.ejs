@@ -22,11 +22,11 @@
             <div class="return_btn">
                 <a href="/user/<%- ownId %>">x</a>
             </div>
-            <noscript>WARNING! Settings requires JS!</noscript>
             <section id="account" class="settings_section">
                 <div class="settings_container">
                     <div class="settings_scroll">
                         <div class="settings_order">
+                            <%- include('../partials/noscript') %>
                             <h1>Account Settings</h1>
                             <div class="lluviere" style="background-image: url(<%-banner%>);">
                                 <button class="lluviere_one mobileHideMe" onclick="changePfpModal()">update avatar</button>
