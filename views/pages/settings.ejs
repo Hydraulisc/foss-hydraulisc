@@ -346,6 +346,18 @@
                                      -->
                                 </div>
                             </div>
+                            <div class="css-override-editor">
+                                <h3>Custom CSS Override</h3>
+                                <label for="css-override-input">CSS</label>
+                                <script id="saved-css-override" type="application/json"><%- JSON.stringify(cssOverride).replace(/</g, '\\u003c') %></script>
+                                <textarea id="css-override-input" rows="12" spellcheck="false" autocapitalize="off"></textarea>
+                                <p class="caption">Saved to your account and applied on Hydraulisc pages while you are signed in. CSS is applied as entered.</p>
+                                <div class="action_buttons">
+                                    <button class="button" type="button" id="save-css-override">Save CSS</button>
+                                    <button class="button" type="button" id="clear-css-override">Clear CSS</button>
+                                </div>
+                                <p id="css-override-status" class="caption" role="status" aria-live="polite"></p>
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -7,6 +7,7 @@ const fs = require('fs');
 const { deleteFile, deleteAvatarIfAllowed, deleteBannerIfExists } = require('../middleware/auth');
 const { sanitizeContent } = require('../middleware/sanitize')
 const { toStoredMentions } = require('../middleware/mentions');
+const { getUserCssOverride, setUserCssOverride } = require('../middleware/cssOverrides');
 
 const router = express.Router();
 const db = new sqlite3.Database('./database.db');
@@ -37,6 +38,32 @@ const fileFilter = (req, file, cb) => {
 // reject unauthenticated requests before multer writing anything to disk
 const requireLogin = (req, res, next) =>
     req.session.user ? next() : res.status(401).send('Not authenticated');
+
+router.get('/cssOverride', requireLogin, async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    try {
+        const css = await getUserCssOverride(db, req.session.user.id);
+        if (css === null) return res.status(404).json({ error: 'User not found' });
+        res.json({ css });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Database error' });
+    }
+});
+router.post('/cssOverride', requireLogin, async (req, res) => {
+    const css = req.body?.css;
+    if (typeof css !== 'string') {
+        return res.status(400).json({ error: 'CSS override must be a string' });
+    }
+    try {
+        const changes = await setUserCssOverride(db, req.session.user.id, css);
+        if (changes === 0) return res.status(404).json({ error: 'User not found' });
+        res.json({ css });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Database error' });
+    }
+});
 
 // magic-byte signatures, since file.mimetype is whatever the client claims
 const imageSignatures = [

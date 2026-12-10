@@ -1,6 +1,8 @@
 const themeSelect = document.getElementById("theme-select");
 const customApply = document.getElementById("apply-custom");
-
+const cssOverrideInput = document.getElementById("css-override-input");
+const cssOverrideStatus = document.getElementById("css-override-status");
+cssOverrideInput.value = JSON.parse(document.getElementById("saved-css-override").textContent);
 
 function changePfpModal() {
     document.getElementById("avatar").click();
@@ -100,6 +102,32 @@ customApply.addEventListener("click", () => {
     localStorage.setItem("theme", "custom");
     localStorage.setItem("customTheme", JSON.stringify(vars));
 });
+
+async function saveCssOverride(css) {
+    cssOverrideStatus.textContent = "Saving...";
+    try {
+        const response = await fetch("/api/cssOverride", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ css })
+        });
+        if (!response.ok) throw new Error("Unable to save CSS override.");
+        const result = await response.json();
+        if (typeof result.css !== "string") throw new Error("Invalid CSS override response.");
+        cssOverrideInput.value = result.css;
+        window.applyUserCssOverride(result.css);
+        cssOverrideStatus.textContent = result.css.length ? "CSS override saved." : "CSS override cleared.";
+    } catch (error) {
+        console.error("Unable to save CSS override.", error);
+        cssOverrideStatus.textContent = "Unable to save CSS override. Please try again.";
+    }
+}
+document.getElementById("save-css-override").addEventListener("click", () =>
+    saveCssOverride(cssOverrideInput.value)
+);
+document.getElementById("clear-css-override").addEventListener("click", () =>
+    saveCssOverride("")
+);
 
 // EXPORT: Convert saved customTheme to JSON and trigger download
 function exportTheme() {

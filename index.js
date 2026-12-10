@@ -14,7 +14,7 @@ const app = express();
 const db = new sqlite3.Database('./database.db');
 
 // Function to initialize the database and create tables if they don't exist
-const initializeDatabase = () => {
+const initializeDatabase = () => new Promise((resolve, reject) => {
     db.serialize(() => {
         // Create Users table
         db.run(`
@@ -29,7 +29,8 @@ const initializeDatabase = () => {
                 isAdmin BOOLEAN DEFAULT 0 NOT NULL,
                 indexable BOOLEAN DEFAULT 1 NOT NULL,
                 discriminator TEXT NOT NULL,
-                language TEXT NOT NULL
+                language TEXT NOT NULL,
+                css_override TEXT NOT NULL DEFAULT ''
             )
         `);
 
@@ -95,9 +96,21 @@ const initializeDatabase = () => {
 
         // Enable foreign key support
         db.run('PRAGMA foreign_keys = ON');
-        console.log('Database initialized with required tables.');
+        db.all('PRAGMA table_info(users)', (err, columns) => {
+            if (err) return reject(err);
+            if (columns.some((column) => column.name === 'css_override')) {
+                console.log('Database initialized with required tables.');
+                return resolve();
+            }
+            db.run("ALTER TABLE users ADD COLUMN css_override TEXT NOT NULL DEFAULT ''", (alterErr) => {
+                if (alterErr) return reject(alterErr);
+                console.log('Database initialized with required tables.');
+                resolve();
+            });
+        });
     });
-};
+    });
+
 
 // Middleware
 // Standard security headers (clickjacking, nosniff, hides X-Powered-By)
@@ -554,7 +567,8 @@ app.get('/settings', (req, res) => {
                                     discriminator: userDetail.discriminator || '0000',
                                     cookies: checkCookies(req),
                                     inviteMode: globals.inviteMode,
-                                    apps
+                                    apps,
+                                    cssOverride: userDetail.css_override
                                 })
                             })
                         });
@@ -570,7 +584,8 @@ app.get('/settings', (req, res) => {
                             banner: userDetail.banner,
                             discriminator: userDetail.discriminator || '0000',
                             cookies: checkCookies(req),
-                            apps
+                            apps,
+                            cssOverride: userDetail.css_override
                         })
                     }
                 }
@@ -622,7 +637,12 @@ app.use((err, req, res, next) => {
 
 // Start server
 const PORT = globals.hostPort || 3000;
-app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
-    initializeDatabase(); // Initialize the database when the server starts
+initializeDatabase().then(() => {
+    // Initialize the database before the server starts
+    app.listen(PORT, () => {
+        console.log(`Server running on http://localhost:${PORT}`);
+    });
+}).catch((err) => {
+    console.error('Database initialization failed:', err);
+    process.exit(1);
 });

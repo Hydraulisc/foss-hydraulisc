@@ -277,6 +277,39 @@ form .select {
   padding: 0 8px;
 }
 
+.css-override-editor {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--background-secondary);
+  border-radius: 8px;
+}
+
+.css-override-editor textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 14rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  color: var(--text-primary);
+  background: var(--background-highlight);
+  border: 1px solid var(--background-highlight);
+  border-radius: 6px;
+  font: 0.9rem/1.5 monospace;
+  resize: vertical;
+  white-space: pre;
+  overflow: auto;
+}
+.css-override-editor textarea:focus {
+  border-color: var(--accent-primary);
+  outline: none;
+}
+.css-override-editor .action_buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 .theme_overrides {
   gap: 8px 16px;
   display: grid;
