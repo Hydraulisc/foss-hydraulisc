@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydraulisc</title>
+    <meta property="og:title" content="Hydraulisc - Stay in the loop">
+    <meta property="og:description" content="Stay in the loop, with Hydraulisc - where communities come together!">
+    <meta property="og:image" content="https://about.hydraulisc.net/assets/img/Foss-H-logo.png">
+    <!-- Unused Canonical and alternate "link"'s removed: https://www.html-easy.com/references/html-link-tag/ & https://ahrefs.com/blog/canonical-tags/ -->
+    <link rel="icon" type="image/png" href="https://about.hydraulisc.net/assets/img/Foss-H-logo.png">
+    <meta name="description" content="Stay in the loop, with Hydraulisc - where communities come together!">
+    <meta property="og:site_name" content="Hydraulisc - Stay in the loop">
+    <meta name="theme-color" content="rgba(33, 33, 33, 0.98)">
+    <link rel="stylesheet" href="/css/globalStyles.css">
+    <link rel="stylesheet" href="/css/exploreStyle.css">
+    <script src="/js/themeHelper.js"></script>
+</head>
+<body>
+    <%- include('../partials/header', { username: ownId }) %>
+    <div style="margin-top: 5rem;">
+        <%- include('../partials/noscript') %>
+        <div id="rebox" style="width: 50svw; margin: auto;">
+            <form id="searchForm">
+                <input type="number" id="userId"  placeholder="ID del usuario" min="1">
+                
+                <button type="submit">
+                    <svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" focusable="false" class="style-scope ut-icon" width="30px" height="30px">
+                        <g class="style-scope ut-icon">
+                        <path stroke="transparent" fill="var(--text-primary)" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 13 4 10.99 4 8.5S7.01 4 8.5 4 13 6.01 13 8.5 10.99 13 8.5 13z" class="style-scope ut-icon"></path>
+                        </g>
+                    </svg>
+                </button>
+            </form>
+            <div id="result"></div>
+        </div>
+    </div>
+    <%- include('../partials/cookies', { cookies }) %>
+    <%- include('../partials/footer', { username: ownId }) %>
+    <script src="/js/explore.js" defer></script>
+</body>
+</html>

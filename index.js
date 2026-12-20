@@ -621,6 +621,30 @@ app.get('/upload', (req, res) => {
     }
 })
 
+app.get('/explore', (req, res) => {
+    if(req.session?.user?.id) {
+        db.get('SELECT id FROM users WHERE id = ?', [req.session.user.id], (err, userDetail) => {
+            if (err) {
+                console.error(err);
+                return res.render('pages/404', {
+                    hydrauliscECode: "92",
+                    errorMessage: "Session Not Found/Already Updated.",
+                    username: null,
+                    ownId: req.session.user.id || null,
+                    cookies: checkCookies(req)
+                });
+            }
+
+            res.render('pages/explore', {
+                ownId: userDetail.id,
+                cookies: checkCookies(req)
+            })
+        });
+    } else {
+        res.redirect('/login?next=%2Fexplore');
+    }
+})
+
 // Error handler (never send stack traces)
 app.use((err, req, res, next) => {
     if (res.headersSent) return next(err);

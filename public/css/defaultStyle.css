@@ -131,7 +131,7 @@ a {
 }
 
 .enlargened_post_body {
-    max-width: 40svw;
+    max-width: 100%;
 }
 
 .political-bias {
@@ -144,7 +144,7 @@ a {
         min-width: 100% !important;
     }
     .enlargened_post_body {
-        width: 71svw;
+        width: calc(100% - 9px);
     }
 }
 

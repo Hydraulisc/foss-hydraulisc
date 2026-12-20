@@ -1,0 +1,84 @@
+body {
+    word-break: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.5rem;
+    background-color: var(--background-primary);
+    color: var(--text-primary);
+    font-family: "Inter", sans-serif;
+}
+
+#rebox {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+} 
+
+#rebox, #rebox * {
+    box-sizing: border-box;
+}
+
+p {
+    color: var(--text-secondary);
+    margin-bottom: 35px;
+}
+
+form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--background-highlight);
+    border-radius: 8px;
+    background: var(--background-secondary);
+    color: var(--text-primary);
+    font-size: 16px;
+}
+
+button {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent-primary);
+    color: var(--text-primary);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--accent-secondary);
+}
+
+#resultado {
+    max-width: 450px;
+    margin: 25px auto;
+    padding: 18px;
+    border-radius: 8px;
+    background: var(--background-secondary);
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+}
+
+#resultado:empty {
+    display: none;
+}
+
+/* Chrome, Safari, Edge, Opera */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
