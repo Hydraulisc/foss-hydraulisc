@@ -5,8 +5,6 @@
         - Arkarivs
 
 */
-console.log("Explorador Hydraulisc iniciado");
-
 const formulario = document.getElementById("searchForm");
 const usernameField = document.getElementById("userId");
 const result = document.getElementById("result");
@@ -43,7 +41,7 @@ function displayLoad() {
     logo.classList.add("logo-carga");
 
     const message = document.createElement("p");
-    message.textContent = "Buscando usera...";
+    message.textContent = "Searching for user...";
 
     indicator.appendChild(message);
     indicator.appendChild(logo);
@@ -83,7 +81,7 @@ formulario.addEventListener("submit", function(event) {
 
     displayLoad();
     const minWait = new Promise(resolve => setTimeout(resolve, 100));
-    const url = `https://hydraulisc.net/api/${userId}/posts/4`;
+    const url = `https://hydraulisc.net/api/${userId}/posts/6`;
     const profileUrl = `https://hydraulisc.net/api/${userId}`;
 
     Promise.all([
@@ -123,7 +121,7 @@ if (usera.banner) {
 // CONTENIDO DEL PERFIL
 
 const profileContent = document.createElement("div");
-profileContent.classList.add("contenido-perfil");
+profileContent.classList.add("profile-content");
 
 const avatar = document.createElement("img");
 avatar.addEventListener("error", function() {
@@ -143,7 +141,7 @@ profName.textContent = usera.username;
 
 const biografia = document.createElement("p");
 biografia.classList.add("biografia-usera");
-biografia.textContent = usera.biography || "Este usera no tiene biografía.";
+biografia.textContent = usera.biography || "This user has no biography.";
 
 profileData.appendChild(profName);
 profileData.appendChild(biografia);
@@ -160,7 +158,7 @@ result.appendChild(cardProfile);
             data.posts.forEach(post => {
                 lista.appendChild(createPost(post));
             });
-            result.appendChild(lista);
+            cardProfile.appendChild(lista);
         })
 
         .catch(error => {
