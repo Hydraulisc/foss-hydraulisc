@@ -13,7 +13,6 @@ body {
     padding: 60px 20px;
     background: var(--background-primary);
     color: var(--text-primary);
-    font-family: Arial, sans-serif;
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -23,12 +22,12 @@ body {
     box-sizing: border-box;
 }
 
-p {
+#result p {
     color: var(--text-secondary);
-    margin-bottom: 35px;
+    margin-bottom: 12px;
 }
 
-form {
+#searchForm {
     display: flex;
     justify-content: center;
     gap: 10px;
@@ -36,7 +35,7 @@ form {
     margin: 0 auto;
 }
 
-input {
+#searchForm input {
     flex: 1;
     min-width: 0;
     padding: 14px;
@@ -47,7 +46,7 @@ input {
     font-size: 16px;
 }
 
-button {
+#searchForm button {
     padding: 14px 22px;
     border: none;
     border-radius: 8px;
@@ -57,19 +56,19 @@ button {
     cursor: pointer;
 }
 
-button:hover {
+#searchForm button:hover {
     background: var(--accent-secondary);
 }
 
 #result {
-    width: 50svw;
-    max-width: 90svw;
+    width: 100%;
+    max-width: 900px;
     margin: 25px auto;
     padding: 18px;
     border-radius: 8px;
     background: var(--background-secondary);
     color: var(--text-secondary);
-    overflow: scroll;
+    overflow-wrap: anywhere;
 }
 
 #result:empty {
@@ -122,7 +121,8 @@ button:hover {
 
 .publication {
     display: flex;
-    align-content: center;
+    align-items: center;
+    justify-content: center;
     border: 1px solid var(--background-highlight);
     border-radius: 12px;
     padding: .3em;
@@ -140,14 +140,34 @@ button:hover {
 }
 
 /* Chrome, Safari, Edge, Opera */
-input[type="number"]::-webkit-inner-spin-button,
-input[type="number"]::-webkit-outer-spin-button {
+#searchForm input[type="number"]::-webkit-inner-spin-button,
+#searchForm input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
 
 /* Firefox */
-input[type="number"] {
+#searchForm input[type="number"] {
   -moz-appearance: textfield;
   appearance: textfield;
+}
+
+/* Loading indicator */
+.indicator-carga {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px 12px;
+}
+
+#result .indicator-carga p {
+    margin: 0;
+}
+
+.logo-carga {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
 }

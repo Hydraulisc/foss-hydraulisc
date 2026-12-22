@@ -60,9 +60,9 @@ function createPost(post) {
         lonk.replaceWith(aviso);
     });
 
-    lonk.src = `https://hydraulisc.net/${post.url}`; //new URL(post.url, "https://hydraulisc.net");
+    lonk.src = new URL(post.url, window.location.origin).href;
     lonk.classList.add("imagen-publication");
-    lonk.alt = "Imagen de la publicación";
+    lonk.alt = "Post image";
     card.appendChild(lonk);
 
     return card;
@@ -74,16 +74,15 @@ formulario.addEventListener("submit", function(event) {
     const userId = usernameField.value.trim();
 
     if (userId === "") {
-        result.textContent = "Introduce a user ID.";
+        result.textContent = "Please enter a user ID.";
         usernameField.focus();
         return;
     }
 
     displayLoad();
     const minWait = new Promise(resolve => setTimeout(resolve, 100));
-    const url = `https://hydraulisc.net/api/${userId}/posts/6`;
-    const profileUrl = `https://hydraulisc.net/api/${userId}`;
-
+    const url = `${window.location.origin}/api/${userId}/posts/6`;
+    const profileUrl = `${window.location.origin}/api/${userId}`;
     Promise.all([
     fetch(url).then(checkResponse),
     fetch(profileUrl).then(checkResponse),
@@ -95,7 +94,14 @@ formulario.addEventListener("submit", function(event) {
     data = { posts: [] };
 
     }
+if (!perfil || typeof perfil !== "object" ||
+    !perfil.user || typeof perfil.user !== "object") {
+    throw new Error("Invalid user profile received from Hydraulisc.");
+}
 
+if (!data || typeof data !== "object" || !Array.isArray(data.posts)) {
+    throw new Error("Invalid posts response received from Hydraulisc.");
+}
 const usera = perfil.user;
 
 result.textContent = "";
@@ -103,7 +109,7 @@ result.textContent = "";
 const cardProfile = document.createElement("div");
 cardProfile.classList.add("perfil-usera");
 
-// coverp DEL PERFIL
+// Profile banner
 
 if (usera.banner) {
     const coverp = document.createElement("img");
@@ -111,14 +117,14 @@ if (usera.banner) {
         coverp.remove();
     });
 
-    coverp.src = `https://hydraulisc.net${usera.banner}`;
+    coverp.src = `${window.location.origin}${usera.banner}`;
     coverp.classList.add("coverp-usera");
-    coverp.alt = "coverp de " + usera.username;
+    coverp.alt = "Profile banner of " + usera.username;
 
     cardProfile.appendChild(coverp);
 }
 
-// CONTENIDO DEL PERFIL
+// Profile content
 
 const profileContent = document.createElement("div");
 profileContent.classList.add("profile-content");
@@ -128,9 +134,9 @@ avatar.addEventListener("error", function() {
     avatar.remove();
 });
 
-avatar.src = `https://hydraulisc.net${usera.pfp}`;
+avatar.src = `${window.location.origin}${usera.pfp}`;
 avatar.classList.add("avatar-usera");
-avatar.alt = "Avatar de " + usera.username;
+avatar.alt = "User avatar of " + usera.username;
 
 const profileData = document.createElement("div");
 profileData.classList.add("datos-perfil");
@@ -161,14 +167,20 @@ result.appendChild(cardProfile);
             cardProfile.appendChild(lista);
         })
 
-        .catch(error => {
+.catch(error => {
+    console.error("Explore search failed:", error);
 
-            if (error instanceof TypeError) {
-                result.textContent = "Coudln't connect to Hydraulisc. Try again later.";
-                return;
-            }
+    const userMessages = [
+        "Invalid ID.",
+        "No user was found.",
+        "Internal server error."
+    ];
 
-            result.textContent = "Error: " + error.message;
-        });
+    if (error instanceof Error && userMessages.includes(error.message)) {
+        result.textContent = error.message;
+        return;
+    }
 
+    result.textContent = "A technical error occurred while processing your search. Please try again.";
+});
 });

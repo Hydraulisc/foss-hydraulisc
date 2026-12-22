@@ -620,7 +620,6 @@ app.get('/upload', (req, res) => {
         res.redirect('/login?next=%2Fupload');
     }
 })
-
 app.get('/explore', (req, res) => {
     if(req.session?.user?.id) {
         db.get('SELECT id FROM users WHERE id = ?', [req.session.user.id], (err, userDetail) => {
@@ -634,7 +633,15 @@ app.get('/explore', (req, res) => {
                     cookies: checkCookies(req)
                 });
             }
-
+            if (!userDetail) {
+                return res.status(404).render('pages/404', {
+                    hydrauliscECode: "92",
+                    errorMessage: "Session Not Found/Already Updated.",
+                    username: null,
+                    ownId: null,
+                    cookies: checkCookies(req)
+                });
+            }
             res.render('pages/explore', {
                 ownId: userDetail.id,
                 cookies: checkCookies(req)
